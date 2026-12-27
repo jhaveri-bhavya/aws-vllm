@@ -1,0 +1,31 @@
+services:
+  vllm:
+    image: vllm/vllm-openai-cpu:v0.36.0-x86_64
+    command: ["${MODEL_ID:-Qwen/Qwen2.5-0.5B-Instruct}", "--dtype=${DTYPE:-bfloat16}", "--max-model-len=2048"]
+    environment:
+      VLLM_CPU_KVCACHE_SPACE: 1 # GiB, sized for an 8 GB server
+    # Reachable from the server itself only: the API has no password
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["hf-cache:/root/.cache/huggingface"]
+    shm_size: 1g
+    # vLLM's CPU docs ask for these two so it can manage memory placement
+    cap_add: [SYS_NICE]
+    security_opt: ["seccomp=unconfined"]
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 10s
+      start_period: 15m # the first start downloads the model
+    restart: unless-stopped
+
+  ui:
+    build: ./ui
+    environment:
+      VLLM_URL: http://vllm:8000/v1
+    ports: ["80:8501"]
+    depends_on:
+      vllm:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  hf-cache:
