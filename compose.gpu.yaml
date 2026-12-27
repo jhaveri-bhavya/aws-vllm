@@ -4,7 +4,7 @@ services:
   vllm:
     image: vllm/vllm-openai:v0.36.0
     # 0.75 leaves room for Windows' own use of a 6 GB card
-    command: ["${MODEL_ID:-Qwen/Qwen2.5-1.5B-Instruct}", "--max-model-len=2048", "--gpu-memory-utilization=0.75"]
+    command: ["${MODEL_ID:-Qwen/Qwen2.5-0.5B-Instruct}", "--max-model-len=2048", "--gpu-memory-utilization=0.75"]
     deploy:
       resources:
         reservations:

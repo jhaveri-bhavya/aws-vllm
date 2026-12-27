@@ -1,0 +1,10 @@
+[project]
+name = "aws-vllm"
+version = "0.1.0"
+description = "Self-hosted LLM chat with vLLM, Streamlit and Docker"
+readme = "README.md"
+authors = [
+    { name = "jhaveri-bhavya" }
+]
+requires-python = ">=3.13"
+dependencies = []
