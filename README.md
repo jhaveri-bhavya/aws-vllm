@@ -6,13 +6,14 @@ A self-hosted LLM chat app: a Streamlit page talking to a [vLLM](https://docs.vl
 Browser --> Streamlit (chat UI) --> vLLM (runs the model)
 ```
 
-**Status:** work in progress. The chat page is tested against a fake model server. A full run with a real model and the AWS deployment are still to do.
+**Status:** runs locally on an NVIDIA RTX 3050 with a real model. The AWS deployment is still to do.
 
 ## Run
 
+Needs an NVIDIA GPU.
+
 ```bash
-docker compose up -d --build                                              # CPU (needs AVX2, AVX-512 recommended)
-docker compose -f compose.yaml -f compose.gpu.yaml up -d --build          # NVIDIA GPU
+docker compose up -d --build
 ```
 
 Then open http://localhost. The model API on port 8000 is reachable from the host only, as it has no password.
