@@ -1,16 +1,20 @@
+# Needs an NVIDIA GPU: a laptop with Docker Desktop, or an AWS g4dn instance.
 services:
   vllm:
-    image: vllm/vllm-openai-cpu:v0.36.0-x86_64
-    command: ["${MODEL_ID:-Qwen/Qwen2.5-0.5B-Instruct}", "--dtype=${DTYPE:-bfloat16}", "--max-model-len=2048"]
-    environment:
-      VLLM_CPU_KVCACHE_SPACE: 1 # GiB, sized for an 8 GB server
-    # Reachable from the server itself only: the API has no password
+    image: vllm/vllm-openai:v0.36.0
+    # half (float16): the g4dn's T4 cannot run bfloat16. 0.75 leaves VRAM for the desktop on a 6 GB laptop card.
+    command: ["${MODEL_ID:-Qwen/Qwen2.5-0.5B-Instruct}", "--dtype=half", "--max-model-len=2048", "--gpu-memory-utilization=0.75"]
+    # Reachable from the host only: the API has no password
     ports: ["127.0.0.1:8000:8000"]
     volumes: ["hf-cache:/root/.cache/huggingface"]
     shm_size: 1g
-    # vLLM's CPU docs ask for these two so it can manage memory placement
-    cap_add: [SYS_NICE]
-    security_opt: ["seccomp=unconfined"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
     healthcheck:
       test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
       interval: 10s
