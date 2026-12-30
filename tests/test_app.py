@@ -1,4 +1,4 @@
-"""Runs the chat page against a fake vLLM server. No model, Docker or AWS needed."""
+"""Runs the chat page against a fake vLLM server. No model or Docker needed."""
 import json
 import os
 import threading

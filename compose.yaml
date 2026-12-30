@@ -1,8 +1,8 @@
-# Needs an NVIDIA GPU: a laptop with Docker Desktop, or an AWS g4dn instance.
+# Needs an NVIDIA GPU, for example a laptop with Docker Desktop.
 services:
   vllm:
     image: vllm/vllm-openai:v0.36.0
-    # half (float16): the g4dn's T4 cannot run bfloat16. 0.75 leaves VRAM for the desktop on a 6 GB laptop card.
+    # half (float16): T4 GPUs cannot run bfloat16. 0.75 leaves VRAM for the desktop on a 6 GB laptop card.
     command: ["${MODEL_ID:-Qwen/Qwen2.5-0.5B-Instruct}", "--dtype=half", "--max-model-len=2048", "--gpu-memory-utilization=0.75"]
     # Reachable from the host only: the API has no password
     ports: ["127.0.0.1:8000:8000"]

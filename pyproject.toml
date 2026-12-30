@@ -1,7 +1,7 @@
 [project]
-name = "aws-vllm"
+name = "llm-inference-lab"
 version = "0.1.0"
-description = "Self-hosted LLM chat with vLLM, Streamlit and Docker"
+description = "Running and measuring LLM inference with Hugging Face and vLLM"
 readme = "README.md"
 authors = [
     { name = "jhaveri-bhavya" }
