@@ -1,0 +1,17 @@
+{
+  "name": "vllm",
+  // Keep in step with the vllm image tag in compose.yaml
+  "image": "vllm/vllm-openai:v0.36.0",
+  "runArgs": ["--gpus", "all", "--shm-size", "1g"],
+  "mounts": [
+    "source=aws-vllm_hf-cache,target=/root/.cache/huggingface,type=volume",
+    "source=vllm-cache,target=/root/.cache/vllm,type=volume"
+  ],
+  "postCreateCommand": "apt-get update && apt-get install -y git", // the image has none
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-python.debugpy"],
+      "settings": { "python.defaultInterpreterPath": "/usr/bin/python3" }
+    }
+  }
+}
